@@ -20,6 +20,10 @@ It would also be compulsory if you could do everything in one swing and the Alex
 
 [node-red-node-wol](https://flows.nodered.org/node/node-red-node-wol)
 
+[node-red-contrib-dirigera-plus](https://flows.nodered.org/node/node-red-contrib-dirigera-plus)
+
+[node-red-contrib-light-transition](https://flows.nodered.org/node/node-red-contrib-light-transition)
+
 
 
 ## Additonal Information:
@@ -36,11 +40,14 @@ The [Plugs](https://www.amazon.de/gp/product/B08BFPGWZ1/ref=ppx_yo_dt_b_asin_tit
 
 TV is starting over Wake on Lan   (must be enable in TV)
 
+To control the light I installed an IKEA Smarthome System with Digigera and a Kajplats Bulb
+
 
 
 ----------------------------------------------------
 
-<img width="1278" height="499" alt="Zwischenablage_10-15-2026_02" src="https://github.com/user-attachments/assets/4ed7fda5-4a37-41de-a6dc-6256527ad1a5" />
+
+<img width="1207" height="413" alt="Zwischenablage_11-29-2026_01" src="https://github.com/user-attachments/assets/2fe2f5c9-e4b9-4cb8-8f96-528a65dfaaf9" />
 
 
 
@@ -57,12 +64,14 @@ If you say: "Alexa turn the Kino on"
 > Tasmota Plug is switched on via http request  (It turns TV an Mediabox on)<br>
 > The blinds going down till 80%<br>
 > My LG TV start over Wake on Lan
+> The Livingroomlight is switch on and go to 75%
 
                                              
 If you say: "Alexa turn the Kino off"   
 
 > Denon Receiver is switched off<br>
 > Tasmota Plug is switched off via http request<br>
+> The Livingroomlight is switch off after 30sec delay with a smooth transition
 
                                              
 ------------------------------------------------------------------
