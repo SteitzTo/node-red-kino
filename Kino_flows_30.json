@@ -1,0 +1,679 @@
+[
+    {
+        "id": "3b16e02f6282f3dd",
+        "type": "http request",
+        "z": "1c94b1404684df75",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "http://192.168.2.22/cm?cmnd=Power1%20On",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 970,
+        "y": 60,
+        "wires": [
+            [
+                "cf448d9a9e6eec4b"
+            ]
+        ]
+    },
+    {
+        "id": "108dd80de5c3a7d3",
+        "type": "shelly-gen2",
+        "z": "1c94b1404684df75",
+        "hostname": "192.168.2.24",
+        "description": "Rolladen links",
+        "mode": "polling",
+        "verbose": false,
+        "server": "",
+        "outputmode": "event",
+        "uploadretryinterval": 5000,
+        "pollinginterval": 5000,
+        "pollstatus": false,
+        "getstatusoncommand": false,
+        "devicetype": "SNSW-002P16EU",
+        "devicetypemustmatchexactly": false,
+        "captureblutooth": false,
+        "outputs": 1,
+        "x": 1120,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e2bb92123d7e6566",
+        "type": "function",
+        "z": "1c94b1404684df75",
+        "name": "function 1",
+        "func": "msg.payload = {\n    method: \"Cover.GoToPosition\",\n    parameters: {\n        id: 0,\n        pos: 80, \n}\n}\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 320,
+        "wires": [
+            [
+                "108dd80de5c3a7d3"
+            ]
+        ]
+    },
+    {
+        "id": "936bc90e47f592cc",
+        "type": "switch",
+        "z": "1c94b1404684df75",
+        "name": "",
+        "property": "payload.directive",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "cont",
+                "v": "TurnOn",
+                "vt": "str"
+            },
+            {
+                "t": "cont",
+                "v": "TurnOff",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 750,
+        "y": 420,
+        "wires": [
+            [
+                "e2bb92123d7e6566",
+                "364a30425fcce346",
+                "3b16e02f6282f3dd",
+                "b7a06d759e6efb4c",
+                "b424511955edc25d"
+            ],
+            [
+                "d2da1a932d4efaa1",
+                "e6f3d348621edd3f"
+            ]
+        ]
+    },
+    {
+        "id": "d2da1a932d4efaa1",
+        "type": "http request",
+        "z": "1c94b1404684df75",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "http://192.168.2.22/cm?cmnd=Power1%20Off",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 990,
+        "y": 540,
+        "wires": [
+            [
+                "a8be6171136d9f84",
+                "79502d4bed549ebb"
+            ]
+        ]
+    },
+    {
+        "id": "b2c162ee8164a398",
+        "type": "comment",
+        "z": "1c94b1404684df75",
+        "name": "Schaltet Denon,TV, Rolladen auf 80%",
+        "info": "",
+        "x": 550,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "52ef537f6edb6679",
+        "type": "comment",
+        "z": "1c94b1404684df75",
+        "name": "Schaltet Denon,TV aus,Stehlampe nach 30 sek",
+        "info": "",
+        "x": 580,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "bb8e11613e3a88a2",
+        "type": "debug",
+        "z": "1c94b1404684df75",
+        "name": "debug 32",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 700,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "d4d507a02b14e608",
+        "type": "vsh-virtual-device",
+        "z": "1c94b1404684df75",
+        "name": "Kino",
+        "topic": "Kino",
+        "metadata": "",
+        "connection": "8942056a60da26d4",
+        "template": "ENTERTAINMENT_DEVICE",
+        "retrievable": false,
+        "passthrough": false,
+        "diff": false,
+        "filter": false,
+        "filterTopic": false,
+        "plan": "free",
+        "x": 350,
+        "y": 420,
+        "wires": [
+            [
+                "936bc90e47f592cc",
+                "bb8e11613e3a88a2"
+            ]
+        ]
+    },
+    {
+        "id": "d4301e387523f264",
+        "type": "inject",
+        "z": "1c94b1404684df75",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 420,
+        "wires": [
+            [
+                "d4d507a02b14e608"
+            ]
+        ]
+    },
+    {
+        "id": "cf448d9a9e6eec4b",
+        "type": "delay",
+        "z": "1c94b1404684df75",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "2",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1180,
+        "y": 60,
+        "wires": [
+            [
+                "d432382a5ce23133"
+            ]
+        ]
+    },
+    {
+        "id": "d71079ff0f29688b",
+        "type": "wake on lan",
+        "z": "1c94b1404684df75",
+        "mac": "00:A1:59:37:33:F6",
+        "host": "192.168.2.60",
+        "udpport": 9,
+        "numpackets": 3,
+        "interval": 100,
+        "name": "",
+        "x": 1670,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "d432382a5ce23133",
+        "type": "change",
+        "z": "1c94b1404684df75",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "true",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1410,
+        "y": 60,
+        "wires": [
+            [
+                "d71079ff0f29688b"
+            ]
+        ]
+    },
+    {
+        "id": "364a30425fcce346",
+        "type": "delay",
+        "z": "1c94b1404684df75",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "4",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1040,
+        "y": 200,
+        "wires": [
+            [
+                "3f72af0b162526c7",
+                "89b159671fc4b920",
+                "1d4524777d1aafc5"
+            ]
+        ]
+    },
+    {
+        "id": "3f72af0b162526c7",
+        "type": "delay",
+        "z": "1c94b1404684df75",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "2",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1360,
+        "y": 200,
+        "wires": [
+            [
+                "7acfd56001377df7"
+            ]
+        ]
+    },
+    {
+        "id": "e6f3d348621edd3f",
+        "type": "delay",
+        "z": "1c94b1404684df75",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "30",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 950,
+        "y": 660,
+        "wires": [
+            [
+                "6920447a1fcf6a24",
+                "cb1ff5d251dd7a5e"
+            ]
+        ]
+    },
+    {
+        "id": "aec03543d4471040",
+        "type": "inject",
+        "z": "1c94b1404684df75",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 720,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a8be6171136d9f84",
+        "type": "denon-out",
+        "z": "1c94b1404684df75",
+        "name": "Ausschalten Main",
+        "controller": "8be3516b960410e0",
+        "unit_number": "1",
+        "output": "1",
+        "denoncommand": "PWSTANDBY",
+        "x": 1230,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "79502d4bed549ebb",
+        "type": "denon-out",
+        "z": "1c94b1404684df75",
+        "name": "Auschalten Zone2",
+        "controller": "8be3516b960410e0",
+        "unit_number": "1",
+        "output": "1",
+        "denoncommand": "Z2OFF",
+        "x": 1230,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "b7a06d759e6efb4c",
+        "type": "denon-out",
+        "z": "1c94b1404684df75",
+        "name": "Anschalten",
+        "controller": "8be3516b960410e0",
+        "unit_number": "1",
+        "output": "1",
+        "denoncommand": "PWON",
+        "x": 1030,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "89b159671fc4b920",
+        "type": "denon-out",
+        "z": "1c94b1404684df75",
+        "name": "Eingang auf TV  ",
+        "controller": "8be3516b960410e0",
+        "unit_number": "1",
+        "output": "1",
+        "denoncommand": "SITV",
+        "x": 1360,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "7acfd56001377df7",
+        "type": "denon-out",
+        "z": "1c94b1404684df75",
+        "name": "Volume 20 ",
+        "controller": "8be3516b960410e0",
+        "unit_number": "1",
+        "output": "1",
+        "denoncommand": "MV20",
+        "x": 1570,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "1d4524777d1aafc5",
+        "type": "denon-out",
+        "z": "1c94b1404684df75",
+        "name": "Zone2 TV",
+        "controller": "8be3516b960410e0",
+        "unit_number": "1",
+        "output": "1",
+        "denoncommand": "Z2SOURCE",
+        "x": 1340,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "bd7c6bbf2e2ed3bc",
+        "type": "dirigera",
+        "z": "1c94b1404684df75",
+        "name": "",
+        "server": "c42f088eb2b75882",
+        "choiceType": "specificDevice",
+        "choiceTitle": "light - Wohnzimmer - Wohnzimmerlampe",
+        "choiceId": "f0db24e2-de7a-4d6f-8f6d-5191c4237ee0_1",
+        "choiceIcon": "",
+        "outputs": 1,
+        "x": 1200,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b424511955edc25d",
+        "type": "function",
+        "z": "1c94b1404684df75",
+        "name": "function 8",
+        "func": "// 1. Lampe einschalten\nvar msgOn = {\n    topic: \"isOn\",\n    payload: true\n};\n\n// 2. Helligkeit auf 20% setzen mit 1 Sekunde Überblendzeit (Transition)\nvar msgLevel = {\n    topic: \"lightLevel\",\n    payload: 75\n};\n\n\n// 4. Farbtemperatur auf 3000 Kelvin setzen\nvar msgTemp = {\n    topic: \"colorTemperature\",\n    payload: 3000\n};\n\n// Alle Befehle als Array gebündelt nacheinander ausgeben\nreturn [[msgOn, msgLevel, msgTemp]];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 380,
+        "wires": [
+            [
+                "bd7c6bbf2e2ed3bc"
+            ]
+        ]
+    },
+    {
+        "id": "c4cfe84e95b8905c",
+        "type": "dirigera",
+        "z": "1c94b1404684df75",
+        "name": "",
+        "server": "c42f088eb2b75882",
+        "choiceType": "specificDevice",
+        "choiceTitle": "light - Wohnzimmer - Wohnzimmerlampe",
+        "choiceId": "f0db24e2-de7a-4d6f-8f6d-5191c4237ee0_1",
+        "choiceIcon": "",
+        "outputs": 1,
+        "x": 2020,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a20984012ef8761f",
+        "type": "change",
+        "z": "1c94b1404684df75",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "lightLevel",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "$round(payload.brightness)",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1450,
+        "y": 660,
+        "wires": [
+            [
+                "c4cfe84e95b8905c"
+            ]
+        ]
+    },
+    {
+        "id": "cb1ff5d251dd7a5e",
+        "type": "delay",
+        "z": "1c94b1404684df75",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "11",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1370,
+        "y": 740,
+        "wires": [
+            [
+                "9d09b87351696809"
+            ]
+        ]
+    },
+    {
+        "id": "9d09b87351696809",
+        "type": "change",
+        "z": "1c94b1404684df75",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "isOn",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "false",
+                "tot": "bool"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1590,
+        "y": 740,
+        "wires": [
+            [
+                "c4cfe84e95b8905c"
+            ]
+        ]
+    },
+    {
+        "id": "6920447a1fcf6a24",
+        "type": "light-transition",
+        "z": "1c94b1404684df75",
+        "name": "",
+        "startRGB": "#ff0000",
+        "transitionRGB": "#ffc864",
+        "endRGB": "#ffffff",
+        "startMired": "",
+        "endMired": "",
+        "transitionTime": "10",
+        "transitionTimeUnits": "Second",
+        "steps": "35",
+        "startBright": "100",
+        "endBright": "1",
+        "brightnessType": "Integer",
+        "transitionType": "Linear",
+        "colorTransitionType": "None",
+        "x": 1190,
+        "y": 660,
+        "wires": [
+            [
+                "a20984012ef8761f"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "8942056a60da26d4",
+        "type": "vsh-connection",
+        "name": "megafoxy@gmx.de",
+        "port": "8883",
+        "accessTokenExpiry": "1728380600011",
+        "debug": false,
+        "backendUrl": "https://kfd5m4a21f.execute-api.eu-west-1.amazonaws.com/dev",
+        "lwaClientId": "amzn1.application-oa2-client.3f1bb07133854b078261ad43f2484c18"
+    },
+    {
+        "id": "8be3516b960410e0",
+        "type": "denon-controller",
+        "name": "Denon",
+        "host": "192.168.2.230",
+        "port": 23
+    },
+    {
+        "id": "c42f088eb2b75882",
+        "type": "dirigera-config",
+        "name": "Digigera"
+    },
+    {
+        "id": "615ca3eea3b9bbda",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-shelly": "11.12.3",
+            "node-red-contrib-virtual-smart-home": "4.5.2",
+            "node-red-node-wol": "0.2.0",
+            "node-red-contrib-denon-sxp": "1.0.1",
+            "node-red-contrib-dirigera-plus": "1.0.0",
+            "node-red-contrib-light-transition": "1.9.1"
+        }
+    }
+]
